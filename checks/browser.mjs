@@ -110,6 +110,7 @@ try{
  if(mode==='wrong'){print('negative control: actual',JSON.stringify(await scores()),'intentional expected A01=79');expected[0][1]+=1;}
  check('Q1 6:4 weighted',await scores(),expected);
  check('eligibility',await js("Array.from(document.querySelectorAll('.reason'),x=>x.innerText)"),['缺少展务证','执行低于 60']);
+ check('desktop check visible',await js("document.querySelector('.chosen svg').getBoundingClientRect().width>0"),true);
  check('initial calendar',await js("Array.from(document.querySelectorAll('.slot'),e=>e.classList[1])"),['free','busy','busy','free','free','reserved','busy','free','busy','busy','free','free']);
  // Independent oracle. Enumerate each qualified applicant against the raw timetable.
  let cells=0,zoneCells=0,ranked=0;
@@ -199,8 +200,16 @@ try{
  await click(tab(0));await job('J1');await size(390,844);
  check('mobile stack',await layout(),[true,true,true]);
  await slot(5);await sub();check('mobile move',await status(),'调档成功，原档已释放');
+ check('mobile selection text',await txt('.chosen span'),'已确认 · A01');
  await delay(4050);await screen('05-phone');
  await size(1440,930);
+ // Corrupt just one timestamp while preserving valid JSON and a saved log view.
+ await click(tab(2));
+ await js("(()=>{const k='tourdesk.8704.winter.v1',x=JSON.parse(localStorage.getItem(k));x.s.log[0].time=1e20;localStorage.setItem(k,JSON.stringify(x))})()");
+ await reload('.warn');
+ check('timestamp out of bounds paused',await js("!!document.querySelector('.warn')&&!document.querySelector('.actions')"),true);
+ await js('window.confirm=()=>true');await click(act('reset'));await reload();
+ check('timestamp recovery',await scores(),expected);
  await js("localStorage.setItem('tourdesk.8704.winter.v1','{')");
  await reload('.warn');check('invalid storage paused',await js("!!document.querySelector('.warn')&&!document.querySelector('.actions')"),true);
  

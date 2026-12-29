@@ -32,7 +32,7 @@ function valid(x){
   if(!['已确认','已占位'].includes(a.state)||t.find(b,a.job,a.who)||
    t.apply(b,'专员',a.job,a.who,a.state==='已确认'?'确认':'占位',a.slot))return false;
  }
- return s.log.every(a=>t.job(a.j)?.pool.includes(a.w)&&Number.isFinite(a.time)&&
+ return s.log.every(a=>t.job(a.j)?.pool.includes(a.w)&&Number.isSafeInteger(a.time)&&Math.abs(a.time)<=8640000000000000&&
  ['回避','解除','调档','占位','确认','取消'].includes(a.action)&&[a.before,a.after].every(i=>Number.isInteger(i)&&i>=0&&i<=12)&&typeof a.ok==='boolean');
 }
 function load(){
