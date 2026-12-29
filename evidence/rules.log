@@ -1,0 +1,4 @@
+PASS scores, avoidance, hold, UTC rollover, read-only, contention, duplicate, stable ties
+exit=0
+PASS no space, manual conflict, invalid slot, invalid transition, unchanged
+exit=0

@@ -1,0 +1,63 @@
+TourDesk / 2026-12-29T00:44:38.715Z v22.23.1 win32 preview
+loopback http://127.0.0.1:57149
+Chrome/159.0.8154.113
+PASS desktop layout [true,true,false]
+PASS Q1 6:4 weighted [["A01",78],["A02",74]]
+PASS eligibility ["缺少展务证","执行低于 60"]
+PASS initial calendar ["free","busy","busy","free","free","reserved","busy","free","busy","busy","free","free"]
+PASS J1 scores [["A01",78],["A02",74]]
+PASS J2 scores [["A02",76],["A06",76],["A07",73.8],["A04",68.2]]
+PASS J3 scores [["A05",91.1],["A01",87.2],["A06",75.6]]
+PASS qualified / auto recommendations 9
+PASS independent calendar states 108
+PASS IANA time cells 48
+PASS manual interviewer conflict "面试官忙 · 方澄"
+PASS rule panel true
+PASS contact true
+PASS only B [["A02",74]]
+PASS card conflict change "可约"
+PASS hold "占位成功，可继续确认"
+PASS western rollover true
+PASS card follows zone true
+PASS no edits 0
+PASS dialog masking []
+PASS role persisted "面试官"
+PASS desk masking []
+PASS records masking []
+PASS hold retained 2
+PASS log masking []
+PASS Enter after refresh "预约已确认"
+PASS duplicate rejected "重复或无效操作"
+PASS refuse overlap "已确认 · A07"
+PASS original persists true
+PASS target on card true
+PASS empty rejected "请选择有效时段"
+PASS earliest free "3"
+PASS move after error "调档成功，原档已释放"
+PASS old free "可约"
+PASS Tokyo slot 3 "15:00"
+PASS tie and matrix [["A02",76],["A06",76],["A07",73.8],["A04",68.2]]
+PASS permanent avoidance "固定回避"
+PASS P2 overlap "已确认 · A02"
+PASS candidate busy "候选人忙"
+PASS same candidate blackout "候选人忙"
+PASS disjoint parallel "预约已确认"
+PASS three valid records 3
+PASS locate booking "3"
+PASS cancel "已取消，原档已释放"
+PASS reinstate [["A01",78],["A02",74]]
+PASS real Tab focus true
+PASS keyboard direct "预约已确认"
+PASS same candidate across panels "已确认 · A01"
+PASS failure and success log true
+PASS mobile stack [true,true,true]
+PASS mobile move "调档成功，原档已释放"
+PASS invalid storage paused true
+PASS recovery [["A01",78],["A02",74]]
+PASS external requests []
+PASS errors []
+requested [ 'preview.html' ]
+checks 55
+chrome exit 0 null
+server exit 0
+runner exit 0
