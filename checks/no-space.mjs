@@ -1,0 +1,12 @@
+import {data} from '../reference/load.mjs';
+import tour from '../reference/engine.js';
+import assert from 'node:assert/strict';
+const copy=structuredClone(data);
+copy.matrix.busy.P1=Array.from({length:12},(_,i)=>i+1);
+const t=tour(copy),s=t.fresh();
+assert.equal(t.suggest(s,'J1','A01'),0);
+assert.equal(t.apply(s,'专员','J1','A01','确认',1),'面试官忙 · 方澄');
+assert.equal(t.apply(s,'专员','J1','A01','占位',13),'请选择有效时段');
+assert.equal(t.apply(s,'专员','J1','A01','取消',1),'重复或无效操作');
+assert.deepEqual(s,t.fresh());
+console.log('PASS no space, manual conflict, invalid slot, invalid transition, unchanged');

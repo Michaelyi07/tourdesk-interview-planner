@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fa"><title>巡招 TourDesk · 巡展面试排程</title>
+<link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root{--violet:#6448e7;--ink:#20223b;--pale:#f3f1ff;--muted:#70758b;--border:#e4e5ef;--red:#af5261;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#f5f6fb;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+button,select{font:inherit;color:inherit;border:1px solid var(--border);border-radius:9px;background:white;cursor:pointer;transition:background .13s,border-color .13s}
+button,.picker,.brand,nav,.line,.route,.eyebrow,.sub span,.legend,.actions,.summary,footer,.mini,.mini div,.record{display:flex;align-items:center}
+button{justify-content:center;padding:9px 15px;gap:6px;font-weight:500}
+button:hover,.picker:hover{border-color:#aea4f7;background:#f6f5ff}
+:focus-visible,.picker:focus-within{outline:3px solid #ed9d32;outline-offset:2px}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1200px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}
+.top{height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{font-size:21px;gap:9px;font-weight:800;letter-spacing:-.6px}
+.brand small{font-size:17px;color:var(--violet);margin-left:-3px;letter-spacing:-.5px}
+nav{height:100%;gap:22px}
+nav button{height:100%;padding:0 12px;color:#62677e;border:0;border-radius:0;position:relative;font-weight:600}
+nav [aria-pressed=true]{color:var(--violet)}
+nav [aria-pressed=true]:after{content:"";position:absolute;inset:auto 6px 0;height:3px;border-radius:8px;background:currentColor}
+.picker{position:relative;border:1px solid var(--border);border-radius:10px;font-size:13px;justify-self:end;background:#fff}
+.picker .icon{position:absolute;left:11px;color:var(--muted);pointer-events:none}
+.picker .icon:last-child{left:auto;right:10px;width:15px}
+select{appearance:none;outline:none!important;border:0;background:transparent;width:100%;padding:8px 33px 8px 36px;font-weight:600}
+.hero{margin:22px auto 20px;border-radius:20px;padding:23px 32px;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMTYwIiBmaWxsPSJub25lIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im1vdW50IiB4Mj0iMC43NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjM2JjZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5NDg5ZWQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJmb2ciPjxzdG9wIHN0b3AtY29sb3I9IiNlZWVkZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZWVkZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cGF0dGVybiBpZD0idyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3Qgd2lkdGg9IjMiIGhlaWdodD0iMiIgZmlsbD0iI2RmZGVmZiIvPjwvcGF0dGVybj4KIDxnIGlkPSJibG9jayI+PHBhdGggZmlsbD0iIzkyODllMCIgZD0iTTAgMGgyM3Y2NEgweiIvPjxwYXRoIGZpbGw9InVybCgjdykiIGQ9Ik0yIDRoMjB2NTBIMnoiLz48cGF0aCBmaWxsPSIjYWVhOGVlIiBkPSJNMjMgMGw5IDZ2NThoLTl6Ii8+PC9nPgogPGcgaWQ9ImNsb3VkIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNzYiPjxwYXRoIGQ9Ik0wIDE4UTIgMTAgMTggMTFDMjEtNCA0NC00IDUwIDEyUTYzIDkgNjggMThaIi8+PHBhdGggZD0iTTYwIDIyaDI4djJINjB6TS0xMCAyMWgyMXYyaC0yMXoiLz48L2c+CjwvZGVmcz4KPGNpcmNsZSBjeD0iNjYwIiBjeT0iODEiIHI9IjU4IiBmaWxsPSIjZmZkMDkyIi8+Cjx1c2UgaHJlZj0iI2Nsb3VkIiB4PSIyMDgiIHk9IjM1Ii8+PHVzZSBocmVmPSIjY2xvdWQiIHg9IjY3NiIgeT0iNDQiLz48dXNlIGhyZWY9IiNjbG91ZCIgeD0iNDE2IiB5PSI3MCIvPgo8cGF0aCBmaWxsPSIjZDBjYWZmIiBkPSJNMCAxNDZRMTAwIDEwMCAxOTcgMTI1UTMwMCA3OCA0MjcgMTExTDQ5NCAxMDIgNTUzIDU5SDU3NEw2MzUgMTAyUTcyMiA4MSA4MjAgOThWMTYwSDBaIi8+CjxwYXRoIGZpbGw9IiNmY2ZhZmYiIGQ9Ik01MTkgODRsMzQtMjVoMjFsMzYgMjYtMzUtMTUgNCA5LTIxLTktOCA5LTMtOFoiLz4KPHBhdGggZmlsbD0idXJsKCNtb3VudCkiIGQ9Ik0wIDE1NFExMzggMTI3IDIxNyAxNDhRMjk2IDk5IDM2OSAxMzBRNDYyIDg4IDU1NiAxMzlRNTk1IDg4IDY3OSAxMThRNzc4IDc3IDgyMCA4OFYxNjBIMFoiLz4KPGcgZmlsbD0iIzgxNzZkYSI+Cjx1c2UgaHJlZj0iI2Jsb2NrIiB4PSIyMDQiIHk9IjExOCIvPjx1c2UgaHJlZj0iI2Jsb2NrIiB4PSIyNDciIHk9Ijk3Ii8+CjxwYXRoIGQ9Ik0yNzkgMTU0Vjc5bDI1LTIyLTUgOTdaIi8+PHBhdGggZmlsbD0iI2FmYTdmZiIgZD0iTTI4OSAxNTRsMTUtOTcgMyA5N1oiLz4KPHBhdGggZD0iTTMxOCAxNTRsMS00NGgtMlY5MGgzVjczaDRWNTZoNVY0NWgydjExaDV2MTdoNHYxN2gzdjIwaC0ydjQ0WiIvPgo8cGF0aCBzdHJva2U9IiNjNWJlZmYiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTMzMCA2N3Y3OG0tNS02MHY2MG0xMC02MHY2MCIvPgo8cGF0aCBzdHJva2U9IiM2MTU2YmYiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTM3NSAyMXYxMjRtLTUtNTQtMTQgNjJtMjQtNjIgMTQgNjIiLz4KPHBhdGggZD0iTTM3MCA0NWgxMHY2N2gtMTB6Ii8+PGNpcmNsZSBjeD0iMzc1IiBjeT0iODgiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMzc1IiBjeT0iNDciIHI9IjgiLz4KPHBhdGggc3Ryb2tlPSIjZDdjZWZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0zNjIgODVoMjZtLTI1IDdoMjRtLTE4LTQ2aDEyIi8+Cjx1c2UgaHJlZj0iI2Jsb2NrIiB4PSIzOTkiIHk9IjExMiIvPgo8cGF0aCBmaWxsPSIjNzY2OWQ4IiBkPSJNNDg2IDI3aDJsMyAzM2gzdjRoLTNsNiAzMGg0djdoLTNxNSAyOSAyNSA0OWgtMTRxLTIyLTQ4LTQ0IDBoLTE0cTIwLTIyIDI1LTQ5aC0zdi03aDRsNi0zMGgtM3YtNGgzeiIvPgo8cGF0aCBkPSJNNDg3IDY5bC00IDI0aDlabS02IDMyLTQgMTYgMTYtMTZabTE0IDItMTYgMTZoMTlaIiBmaWxsPSIjZWNlN2ZmIi8+Cjx1c2UgaHJlZj0iI2Jsb2NrIiB4PSI1MzUiIHk9IjEyNyIvPjx1c2UgaHJlZj0iI2Jsb2NrIiB4PSI1ODEiIHk9IjExOSIvPgo8cGF0aCBkPSJNNjI0IDE1MGwxMi02NmgxNmwtMyA2NnptMzkgMCA2LTY2aDE2bDQgNjZ6bTM4IDAgMy02NmgxNmw2IDY2eiIvPgo8cGF0aCBmaWxsPSIjNjA1NWJlIiBkPSJNNjIyIDc4cTM4LTggMTEwLTZsLTExIDExLTkzIDRaIi8+CjxwYXRoIHN0cm9rZT0iI2M0YzBmZiIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNjQ0IDkwbC02IDUwbTM5LTUwdjUwbTMzLTUxIDYgNTAiLz4KPHVzZSBocmVmPSIjYmxvY2siIHg9Ijc0NSIgeT0iMTA3Ii8+PHVzZSBocmVmPSIjYmxvY2siIHg9Ijc4NiIgeT0iOTIiLz4KPC9nPgo8cGF0aCBmaWxsPSIjNzc3MWQyIiBkPSJNMCAxNjBRMjEwIDEyMyAzNTAgMTQ0QzUxMCAxNTMgNTYzIDExOCA2ODQgMTM5UTc2NSAxNTIgODIwIDEyOVYxNjBaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmZiIgb3BhY2l0eT0iLjciIGQ9Ik0yNjAgMTUzcTE5OC0zIDI5NC0xMnQyNDUgMTMiLz4KPHBhdGggc3Ryb2tlPSIjN2E2M2RjIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA2IiBkPSJNNjAgOTNDMTkwLTMzIDMzNiAxMjkgNDM2IDM2UzYyOSAyOCA3NTUgMjAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI4IDQwKSByb3RhdGUoLTMxKSIgZmlsbD0iIzU5NDJjZiI+PHBhdGggZD0iTS0yMi01bDExIDJMLTE5LTE5bDYtMUwzLTRxMjQtMiAyNCA0VDMgNEwtMTMgMjBsLTYtMSA4LTE2LTExIDItNSA1LTMtMSAyLTktMi05IDMtMVoiLz48L2c+CjxwYXRoIGZpbGw9InVybCgjZm9nKSIgZD0iTTAgMGgyNzV2MTYwSDB6Ii8+Cjwvc3ZnPgo=) right bottom/auto 100% no-repeat,linear-gradient(106deg,#eeedff 45%,#d5d3ff);overflow:hidden}
+.eyebrow{gap:9px;color:#6047ce;font-size:12px;font-weight:700;letter-spacing:.7px}
+.eyebrow span{color:#aea6db}
+.eyebrow i,.legend i{width:7px;height:7px;border-radius:50%;background:var(--violet)}
+h1{font-size:32px;line-height:1.35;margin:6px 0 9px;letter-spacing:.6px}
+.route{font-size:13px;color:#545472;gap:9px}
+.route .icon{width:15px}.route b{height:13px;border-left:1px solid #bfbedc;margin:0 5px}
+.board{display:grid;grid-template-columns: minmax(335px,32%) 1fr;gap:20px;align-items:start}
+.panel,dialog{border-radius:18px;background:white;box-shadow:0 4px 15px #24254805;border:1px solid var(--border);padding:22px}
+.line,.summary,.mini,footer{justify-content:space-between}
+h2{font-size:19px;letter-spacing:-.3px}
+.text{background:none;border:0;font-size:13px;padding:3px 0;color:var(--violet);gap:4px}
+.text:hover{text-decoration:underline;background:none}
+.text .icon{width:16px}
+.danger{color:var(--red)}
+.candidates>.picker{margin:17px 0 16px;font-size:14px;width:100%;background:#fafaff}
+.candidates select{padding-block:10px}
+.hint,.sub,small,footer,.notice,.records .line span{font-size:13px;color:var(--muted)}
+.hint{margin-bottom:11px}.hint strong{color:#4e536e}
+.cards{display:grid;gap:10px}
+.card{border:1px solid var(--border);border-radius:13px;min-width:0}
+.candidate{padding:14px;gap:12px;justify-content:start;width:100%;background:transparent;border:0;text-align:left;border-radius:12px}
+.card.active{border-color:#8069f0;box-shadow:0 0 0 .5px #8069f0;background:#f7f6ff}
+.face{width:45px;height:45px;border-radius:50%;flex:none}
+.desc{line-height:1.6}
+.desc b{font-size:15px}.desc small{font-size:12px;margin-left:3px}
+.desc span{display:block;color:#686e86;font-size:12px;margin-top:2px}
+.score,.reason{margin-left:auto;white-space:nowrap}
+.score{font-size:25px;letter-spacing:-.7px;color:var(--violet);font-weight:700}
+.score small{font-weight:400;color:var(--violet);font-size:12px}
+.reason{font-size:12px;background:#f1f2f6;padding:4px 7px;border-radius:6px;color:#64687b}
+.mini{margin:0 13px;padding:8px 0;border-top:1px solid #dedaf6;gap:6px;color:#5c50a3;font-size:12px;flex-wrap:wrap}
+.mini div{gap:12px}.mini .text{font-size:12px}
+.calendar{padding:20px 24px}
+.sub{justify-content:flex-start;gap:19px;margin:13px auto 19px}
+.sub span{gap:6px}.sub .icon{width:16px}
+.legend{margin-left:auto;font-size:12px}
+.legend i{background:#2eb49e;margin:0 6px 0 14px}
+.legend i:nth-child(2){background:#e7898e}
+.legend i:nth-child(3){background:#e6a439}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+h3{font-size:15px;font-weight:650;padding:9px 0;background:#f5f6fb;text-align:center;border-radius:9px;color:#363956}
+h3 small{font-size:12px;font-weight:500;margin-left:9px}
+.slot{position:relative;background:#effaf7;border:1px solid #dbf1eb;color:#227a6c;width:100%;margin-top:9px;padding:12px 10px;gap:10px}
+.slot b{font-size:16px;line-height:1.5}.slot span{font-size:12px}
+.slot.busy{background:repeating-linear-gradient(135deg,#fff3f3 0 5px,#fcefee 5px 6px);color:#a74c57;border-color:#f7e1e2}
+.slot.reserved{background:#fff7e7;color:#986017;border-color:#f8e7c1}
+.slot:hover{border-color:var(--violet)}
+.slot.chosen{color:white;background:var(--violet);border-color:var(--violet);box-shadow:0 3px 8px #5c49d827}
+.slot .icon{position:absolute;right:9px;width:16px}
+em{font-size:11px;font-style:normal;font-weight:500;margin-right:6px}
+.summary{margin-top:20px;border-top:1px solid var(--border);padding:17px 0}
+.summary b{font-size:15px}#time{font-size:13px;color:#636984;margin-top:3px}
+.auto{background:var(--pale);color:var(--violet);border-color:transparent;font-weight:600}
+.actions{gap:10px}.actions span{flex:1}
+.actions button{font-weight:600;padding:11px 18px}
+.primary{background:var(--violet);border-color:var(--violet);color:white}
+.primary:hover{background:#5036c5}
+footer{font-size:12px;margin:18px auto 32px;color:#797f95}
+footer .text{color:inherit;font-size:12px}
+.toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#262446;color:white;border-radius:11px;padding:11px 22px;box-shadow:0 4px 20px #28274922;white-space:nowrap;pointer-events:none;z-index:5;animation:hide 4s forwards}
+.toast.bad:not(:empty){background:#983e50}
+@keyframes hide{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+.warn,.notice{padding:12px;border-radius:10px;background:#fff4da;color:#794619;margin-bottom:10px}
+dialog{max-width:min(420px,92vw);width:100%;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#1d1e3959}
+dialog button{padding:1px 10px;font-size:22px}
+dialog p{margin-top:16px;color:#52576f}
+dialog p.line,.record{border-top:1px solid var(--border);padding-top:12px}
+.record{margin-top:14px;display:grid;grid-template-columns:1.2fr 1.25fr 1.6fr .8fr auto;gap:8px}
+.record span{font-size:13px;color:#65697e}
+@media(max-width:1100px){
+ .wrap{width:96%}.board{gap:14px}.panel{padding:16px}.slot{gap:6px;padding-inline:5px}.slot .icon{display:none}.hero{background-size:auto 85%,cover}
+ .days{gap:9px}.sub{gap:10px}.slot b{font-size:15px}.candidate{padding:12px}.actions button{padding:10px 12px}
+}
+@media(max-width:940px){
+ .brand small{display:none}.board{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .hero{background-size:auto 70%,cover}.record{grid-template-columns:1fr 1fr auto}.top{height:60px}nav{gap:3px}
+}
+@media(max-width:700px){
+ .wrap{width:94%}.top{height:auto;grid-template-columns:1fr auto;padding-top:10px}.brand small{display:block;font-size:15px}.brand{font-size:18px;gap:6px}
+ .brand svg{width:30px}nav{grid-row:2;grid-column:1/-1;height:47px;justify-content:space-between;margin-top:5px}
+ nav button{padding:0 6px;font-size:13px;gap:4px}
+ .hero{margin:12px auto;padding:15px 15px 66px;background-size:auto 66px,cover;border-radius:15px}
+ h1{font-size:24px}.route{font-size:12px;gap:5px}.route b{margin:0 2px}
+ .cards{grid-template-columns:1fr;gap:7px}.card .candidate{padding:10px;gap:8px}.face{width:38px;height:38px}
+ .candidates>.picker{margin:10px auto}.panel{padding:14px;border-radius:14px}.line h2{font-size:17px}
+ .days{gap:5px}.slot{flex-direction:column;gap:0;height:72px;margin-top:6px;padding:1px}
+ .slot span{font-size:11px}h3 small{display:block;margin:2px 0 0;font-size:11px}.slot em{display:block;margin:0}
+ .sub{flex-wrap:wrap;gap:7px 15px;margin:10px auto}.legend{width:100%}.legend i:first-child{margin-left:0}
+ .summary{gap:3px;margin-top:13px}.summary b{font-size:14px}.auto{padding:8px;gap:2px;font-size:12px}#time{font-size:12px}
+ .actions{gap:6px;flex-wrap:wrap}.actions button{padding:10px 8px;font-size:13px}.actions span{display:none}
+ .actions .primary{flex:1}.record{grid-template-columns:1fr 1fr;font-size:12px}.record button{padding:6px}
+ .record strong{grid-column:1/-1}.reason{padding:3px}.desc small{margin:0}.toast:not(:empty){font-size:12px;padding:10px}
+}
+@media(max-width:370px){.brand small,.auto svg{display:none}.desc small{display:block}.slot span{font-size:10px}.mini{margin:0 6px}}
+</style>
+</head><body>
+<div id="desk"></div>
+<dialog id="dialog"></dialog>
+<script>const source={"jobs":{"skills":["统筹","执行","外语"],"jobs":[{"id":"J1","name":"巡展运营","cert":"展务","min":[60,60,0],"weights":[6,4,0],"panel":["P1","P2"],"pool":["A01","A02","A03","A04"]},{"id":"J2","name":"展陈搭建","cert":"搭建","min":[60,55,0],"weights":[4,6,0],"panel":["P2","P3"],"pool":["A07","A02","A06","A04","A03"]},{"id":"J3","name":"双语讲解","cert":"口译","min":[65,0,75],"weights":[3,0,7],"panel":["P3","P4"],"pool":["A05","A01","A03","A06"]}]},"talent":[{"id":"A01","alias":"甲","name":"林知夏","city":"上海","contact":"a01@tour.example","skills":[90,60,86],"cert":["展务","口译"],"busy":[3,10]},{"id":"A02","alias":"乙","name":"陈亦川","city":"东京","contact":"a02@tour.example","skills":[70,80,78],"cert":["展务","搭建"],"busy":[6,7]},{"id":"A03","alias":"丙","name":"许清禾","city":"新加坡","contact":"a03@tour.example","skills":[96,92,89],"cert":["搭建","口译"],"busy":[2]},{"id":"A04","alias":"丁","name":"周南星","city":"上海","contact":"a04@tour.example","skills":[88,55,79],"cert":["展务","搭建"],"busy":[8]},{"id":"A05","alias":"戊","name":"苏映雪","city":"洛杉矶","contact":"a05@tour.example","skills":[82,90,95],"cert":["口译"],"busy":[3,4]},{"id":"A06","alias":"己","name":"江之远","city":"东京","contact":"a06@tour.example","skills":[70,80,78],"cert":["搭建","口译"],"busy":[9]},{"id":"A07","alias":"庚","name":"姚可","city":"新加坡","contact":"a07@tour.example","skills":[72,75,80],"cert":["搭建"],"busy":[1,2]}],"matrix":{"panel":{"P1":"方澄","P2":"刘洋","P3":"顾然","P4":"陆宁"},"busy":{"P1":[2,9],"P2":[7],"P3":[1,10],"P4":[4,11]},"avoid":{"P1":[],"P2":[],"P3":["A03"],"P4":[]},"seed":[{"job":"J2","who":"A07","slot":6,"state":"已确认"}]},"zones":{"zones":{"上海":480,"东京":540,"新加坡":480,"洛杉矶":-480},"minutes":30,"stations":[{"city":"上海","day":"2027-01-12","utc":["01:00","02:00","06:00","08:00"]},{"city":"东京","day":"2027-01-13","utc":["01:00","02:00","06:00","08:00"]},{"city":"新加坡","day":"2027-01-14","utc":["01:00","02:00","06:00","08:00"]}]},"transitions":{"待约":{"占位":"已占位","确认":"已确认"},"已占位":{"确认":"已确认","调档":"已占位","取消":"待约"},"已确认":{"调档":"已确认","取消":"待约"}}};</script><script>'use strict';
+function tour(data){
+ const {talent, jobs:{jobs,skills}, matrix:m, zones:z, transitions}=data;
+ const slots=z.stations.flatMap(st=>st.utc.map(t=>({city:st.city,ms:Date.parse(st.day+'T'+t+':00Z')})));
+ const job=id=>jobs.find(x=>x.id===id), person=id=>talent.find(x=>x.id===id);
+ const local=(i,city)=>new Date(slots[i-1].ms+z.zones[city]*60000).toISOString().slice(5,16).replace('T',' ');
+ const fresh=()=>({book:structuredClone(m.seed),avoid:[],log:[],rev:0});
+ const find=(s,j,w)=>s.book.find(a=>a.job===j&&a.who===w);
+ function problem(s,j,w){
+  const a=job(j),p=person(w);
+  if(!a?.pool.includes(w)||!p)return '无此投递';
+  if(!p.cert.includes(a.cert))return '缺少'+a.cert+'证';
+  const k=a.min.findIndex((v,i)=>p.skills[i]<v);
+  if(k>=0)return skills[k]+'低于 '+a.min[k];
+  if(a.panel.some(id=>m.avoid[id].includes(w)))return '固定回避';
+  return s.avoid.includes(j+w)?'本岗回避':'';
+ }
+ function rank(s,j){
+  const a=job(j),blocked=[],ok=[];
+  for(const w of a.pool){
+   const why=problem(s,j,w),p=person(w);
+   if(why){blocked.push({p,why});continue}
+   const score=p.skills.reduce((sum,v,i)=>sum+v*a.weights[i],0)/a.weights.reduce((t,v)=>t+v);
+   ok.push({p,score});
+  }
+  return [...ok.sort((x,y)=>y.score-x.score),...blocked];
+ }
+ function conflict(s,j,w,i){
+  const fail=problem(s,j,w);
+  if(fail)return fail;
+  if(!Number.isInteger(i)||!slots[i-1])return '请选择有效时段';
+  const panel=job(j).panel;
+  const taken=s.book.find(a=>a.slot===i&&(a.who===w||job(a.job).panel.some(id=>panel.includes(id))));
+  if(taken)return taken.state+' · '+taken.who;
+  if(person(w).busy.includes(i))return '候选人忙';
+  const id=panel.find(id=>m.busy[id].includes(i));
+  return id?'面试官忙 · '+m.panel[id]:'';
+ }
+ function suggest(s,j,w){
+  return slots.findIndex((_,i)=>!conflict(s,j,w,i+1))+1;
+ }
+ function apply(s,role,j,w,event,i){
+  if(role!=='专员')return '仅招聘专员可操作';
+  const prev=find(s,j,w),key=j+w,why=problem(s,j,w);
+  if(event==='回避'||event==='解除'){
+   if(prev)return '请先取消已有预约';
+   if(event==='回避'&&!why)s.avoid.push(key);
+   else if(event==='解除'&&why==='本岗回避')s.avoid=s.avoid.filter(x=>x!==key);
+   else return why||'无需解除';
+  }else{
+   if(why)return why;
+   const next=transitions[prev?.state||'待约']?.[event];
+   if(typeof next!=='string')return '重复或无效操作';
+   if(event==='确认'&&prev){
+    if(prev.slot!==i)return '请先调档';
+    prev.state=next;
+   }else if(event==='取消')s.book=s.book.filter(x=>x!==prev);
+   else{
+    const err=conflict(s,j,w,i);
+    if(err)return err;
+    if(prev)Object.assign(prev,{slot:i,state:next});
+    else s.book.push({job:j,who:w,slot:i,state:next});
+   }
+  }
+  return '';
+ }
+ return {job,person,slots,local,fresh,find,rank,problem,conflict,suggest,apply};
+}
+if(typeof module!=='undefined')module.exports=tour;
+</script><script>'use strict';
+const t=tour(source), root=document.getElementById('desk'), dlg=document.getElementById('dialog');
+const jobs=source.jobs.jobs, cities=Object.keys(source.zones.zones);
+// Identity is a display mode. Bookings and audit events persist by ID only.
+const key='tourdesk.8704.winter.v1';
+const paths={
+ grid:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2',
+ list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+ log:'M3 12a9 9 0 1 1 3 7M3 5v7h7M12 7v6l4 2',
+ people:'M14 20v-2a6 5 0 0 0-12 0v2M8 3a4 4 0 1 0 .01 8A4 4 0 0 0 8 3M16 4q6 3 0 7m1 3q5 1 5 6',
+ pin:'M12 22Q-3 7 12 2q15 5 0 20M12 7a3 3 0 1 0 .01 6A3 3 0 0 0 12 7',
+ clock:'M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3M12 7v5l3 2',
+ globe:'M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3M3 12h18M12 3q-8 9 0 18 8-9 0-18',
+ check:'M4 12l5 5L20 6',bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',
+ bag:'M3 7h18v13H3zM9 7V4h6v3M3 12q9 4 18 0m-9 0v3',
+ arrow:'M5 12h14m-6-6 6 6-6 6',down:'m6 9 6 6 6-6',info:'M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3M12 11v5m0-9v.3',
+};
+const icon=k=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+const initials=()=>({s:t.fresh(),j:'J1',w:'A01',zone:'上海',role:'专员',tab:0,slot:1});
+let v=initials(),note='',failure=false,broken=false,volatile=false;
+const readonly=()=>v.role!=='专员', current=()=>t.find(v.s,v.j,v.w);
+const name=p=>readonly()?p.id:p.name;
+const names=['面试排程','预约记录','操作日志'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function valid(x){
+ if(!x||!['专员','面试官'].includes(x.role)||![0,1,2].includes(x.tab)||!cities.includes(x.zone)||
+ !t.job(x.j)?.pool.includes(x.w)||!Number.isInteger(x.slot)||x.slot<0||x.slot>12)return false;
+ const s=x.s,b=t.fresh();b.book=[];
+ if(!Array.isArray(s.book)||!Array.isArray(s.avoid)||!Array.isArray(s.log)||!Number.isInteger(s.rev))return false;
+ for(const k of s.avoid)if(t.apply(b,'专员',k.slice(0,2),k.slice(2),'回避'))return false;
+ for(const a of s.book){
+  if(!['已确认','已占位'].includes(a.state)||t.find(b,a.job,a.who)||
+   t.apply(b,'专员',a.job,a.who,a.state==='已确认'?'确认':'占位',a.slot))return false;
+ }
+ return s.log.every(a=>t.job(a.j)?.pool.includes(a.w)&&Number.isFinite(a.time)&&
+ ['回避','解除','调档','占位','确认','取消'].includes(a.action)&&[a.before,a.after].every(i=>Number.isInteger(i)&&i>=0&&i<=12)&&typeof a.ok==='boolean');
+}
+function load(){
+ let raw;
+ try{raw=localStorage.getItem(key)}catch{volatile=true;return}
+ if(raw!==null)try{
+  const x=JSON.parse(raw);
+  if(!valid(x))throw Error();
+  v=x;
+ }catch{broken=true;v=initials();v.role='面试官'}
+}
+function save(){
+ if(broken||volatile)return;
+ try{localStorage.setItem(key,JSON.stringify(v))}catch{volatile=true}
+}
+function say(msg,bad=false){note=msg;failure=bad}
+function select(w){
+ v.w=w;v.slot=current()?.slot||t.suggest(v.s,v.j,w);
+}
+function write(action){
+ if(readonly()||broken)return;
+ const before=current()?.slot||0;
+ const error=t.apply(v.s,v.role,v.j,v.w,action,v.slot);
+ const after=current()?.slot||0;
+ v.s.rev++;
+ v.s.log.unshift({time:Date.now(),action,j:v.j,w:v.w,before,after,ok:!error});
+ if(!error){
+  if(action==='回避')select(t.rank(v.s,v.j).find(x=>!x.why&&!t.find(v.s,v.j,x.p.id))?.p.id||v.w);
+  if(action==='解除'||action==='取消')select(v.w);
+ }
+ say(error||({回避:'已加入本岗回避',解除:'已解除本岗回避',取消:'已取消，原档已释放',确认:'预约已确认',占位:'占位成功，可继续确认',调档:'调档成功，原档已释放'})[action],!!error);
+}
+function portrait(p){
+ const i=Number(p.id.slice(-1))-1;
+ const [bg,shirt,hair]=[['#ffe6cd','#eb9269','#53354a'],['#d7e7fc','#5571bf','#29354b'],['#d5efe5','#378678','#533b31'],['#ede3ff','#8971c7','#302f40'],['#fee0e9','#cb6087','#452936'],['#fae6c4','#ac7055','#45445b'],['#daf0ef','#50888d','#342737']][i];
+ return `<svg class="face" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="${bg}"/>
+ <g fill="${hair}">${i%2===0?'<path d="M11 37C15 24 6 8 24 7C44 5 36 25 43 37Q32 44 11 37"/><circle cx="35" cy="10" r="6"/>':'<path d="M14 25Q7 11 18 10Q22 2 32 8Q46 7 37 26"/>'}</g>
+ <path d="M5 54Q7 37 26 36Q45 37 47 54" fill="${shirt}"/><path d="M19 37l7 10 7-10" fill="white"/>
+ <g fill="#ffc6a0"><rect x="22" y="29" width="8" height="12" rx="4"/><circle cx="15" cy="24" r="3"/><circle cx="37" cy="24" r="3"/><rect x="15" y="10" width="22" height="25" rx="11"/></g>
+ <path fill="${hair}" d="${i%2===0?'M14 24Q11 6 26 7Q40 6 38 24L31 13Q24 19 14 20':'M13 23Q10 7 23 9L33 8Q41 9 38 23L34 15 21 18 23 15 16 18Z'}"/>
+ <path stroke="#492f33" stroke-width="1.7" stroke-linecap="round" d="M21 23v1m10-1v1"/><path fill="none" stroke="#97494a" stroke-linecap="round" d="M24 29q2 2 4 0"/>
+ ${i%3===1?'<path fill="none" stroke="#353556" d="M17 21h7v4q-3 4-7 0zm10 0h7v4q-4 4-7 0zm-3 2h3"/>':''}</svg>`;
+}
+function picker(id,label,ico,options,selected){
+ return `<label class="picker">${icon(ico)}<select id="${id}" aria-label="${label}">${options.map(([k,n])=>`<option value="${k}" ${selected===k?'selected':''}>${n}</option>`).join('')}</select>${icon('down')}</label>`;
+}
+function header(){
+ return `<header><div class="wrap top"><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="12" fill="#6447e8"/><path d="M8 13h24L17 31l2-12H8z" fill="#fff"/><path d="M19 19l13-6-12 10Z" fill="#c2bbff"/></svg>巡招 <small>TourDesk</small></div>
+ <nav>${names.map((n,i)=>`<button data-tab="${i}" aria-pressed="${i===v.tab}">${icon(['grid','list','log'][i])}${n}</button>`).join('')}</nav>
+ ${picker('role','切换角色','people',[['专员','招聘专员'],['面试官','面试官 · 只读']],v.role)}</div></header>
+ <section class="wrap hero"><div class="eyebrow"><i></i> 2027 冬季巡展 <span>/</span> 第 01 期</div><h1>巡展面试排程</h1>
+ <div class="route">${icon('pin')}上海 ${icon('arrow')} 东京 ${icon('arrow')} 新加坡 <b></b> 1 月 12 日 – 14 日</div></section>`;
+}
+const format=(slot,city=v.zone)=>slot?t.local(slot,city):'—';
+function list(){
+ const a=t.job(v.j),items=t.rank(v.s,v.j),free=items.filter(x=>!x.why&&!t.find(v.s,v.j,x.p.id)).length;
+ return `<section class="panel candidates"><div class="line"><h2>候选人匹配</h2><button data-act="rules" class="text">${icon('info')}匹配规则</button></div>
+ ${picker('job','选择岗位','bag',jobs.map(x=>[x.id,x.name+' · '+x.id]),v.j)}
+ <div class="line hint"><strong>${free} 人待约</strong>按匹配分排序</div>
+ <div class="cards">${items.map(({p,score,why})=>{
+ const pick=p.id===v.w,book=t.find(v.s,v.j,p.id);
+ const stats=a.weights.map((w,i)=>w?source.jobs.skills[i]+' '+p.skills[i]:'').filter(Boolean).join(' · ');
+ return `<article class="card ${pick?'active':''} ${why?'blocked':''}" data-id="${p.id}">
+ <button class="candidate" data-who="${p.id}" aria-pressed="${pick}">${portrait(p)}
+ <span class="desc"><b>${name(p)}</b> <small>${readonly()?'':p.alias+' · '}${p.city}</small><span>${stats}</span></span>
+ ${why?`<small class="reason">${why}</small>`:`<span class="score">${score}<small> 分</small></span>`}</button>
+ ${pick||book?`<div class="mini"><span>${book?book.state+' '+format(book.slot)+(pick&&v.slot&&v.slot!==book.slot?' → '+format(v.slot):''):why|| (v.slot?'已选 '+format(v.slot):'尚未选档')}</span>
+ ${pick?`<div><button class="text" data-act="detail">详情</button>${readonly()||book||why&&why!=='本岗回避'?'':`<button class="text danger" data-act="${why?'解除':'回避'}">${why?'解除回避':'加入回避'}</button>`}</div>`:''}</div>`:''}
+ </article>`}).join('')}</div></section>`;
+}
+function calendar(){
+ const a=t.job(v.j),p=t.person(v.w),why=t.problem(v.s,v.j,v.w),b=current(),i=v.slot;
+ const existing=b&&i===b.slot;
+ const action=b&&!existing?'调档':'确认';
+ const label=action==='调档'?'确认调档':existing&&b.state==='已确认'?'再次确认':'确认预约';
+ const zone=cities.map(c=>[c,c+' UTC'+(source.zones.zones[c]>=0?'+':'')+source.zones.zones[c]/60]);
+ return `<section class="panel calendar"><div class="line"><h2>面试日历</h2>${picker('zone','显示时区','globe',zone,v.zone)}</div>
+ <div class="line sub"><span>${icon('people')}${a.panel.map(k=>source.matrix.panel[k]).join('、')}</span><span>${icon('clock')}每场 ${source.zones.minutes} 分钟</span>
+ <div class="legend"><i></i>可约<i></i>冲突<i></i>已排</div></div>
+ <form id="schedule"><div class="days">${source.zones.stations.map((st,d)=>`<div class="day">
+ <h3>${st.city}<small>${st.day.slice(5).replace('-','/')} 周${['二','三','四'][d]}</small></h3>
+ ${st.utc.map((_,n)=>{
+ const k=d*4+n+1,l=format(k),cross=l.slice(0,5)!==st.day.slice(5),sel=i===k,reason=t.conflict(v.s,v.j,v.w,k);
+ const state=reason.startsWith('已')?'reserved':reason?'busy':'free';
+ return `<button type="button" class="slot ${state} ${sel?'chosen':''}" data-slot="${k}" aria-pressed="${sel}" aria-label="${st.city} ${l} ${reason||'可约'}">
+ <b>${cross?`<em>${l.slice(0,5)}</em>`:''}${l.slice(-5)}</b><span>${reason||(sel?'已选中':'可约')}</span>${sel?icon('check'):''}</button>`;
+ }).join('')}</div>`).join('')}</div>
+ <div class="summary"><div><b>${name(p)} · ${a.name}</b><div id="time">${why||(!i?'请选择时段':p.city+'当地 '+format(i,p.city)+' – '+new Date(t.slots[i-1].ms+(source.zones.zones[p.city]+source.zones.minutes)*60000).toISOString().slice(11,16))}</div></div>
+ ${!readonly()&&!why?'<button class="auto" data-act="auto" type="button">'+icon('bolt')+'自动推荐</button>':''}</div>
+ ${readonly()?'<p class="notice">面试官只读 · 候选人身份已隐藏</p>':why?'<p class="notice">暂不可约，请切换候选人或处理回避。</p>':
+ `<div class="actions">${b?`<button class="danger" type="button" data-act="取消">取消预约</button>`:''}
+ <button type="button" data-act="clear">清空选择</button><span></span>
+ ${!b?'<button type="button" data-act="占位">先占位</button>':''}
+ <button class="primary" type="submit">${icon('check')}${label}</button></div>`}
+ </form></section>`;
+}
+function records(){
+ const log=v.tab===2,items=log?v.s.log:v.s.book;
+ return `<section class="panel records"><div class="line"><h2>${names[v.tab]} · ${items.length}</h2><span>${v.zone}时间</span></div>
+ ${!items.length?'<p>暂无记录</p>':''}${items.map(a=>{
+ const j=log?a.j:a.job,w=log?a.w:a.who;
+ return `<div class="record"><b>${name(t.person(w))} · ${t.job(j).name}</b><span>${log?new Date(a.time).toISOString().slice(5,19).replace('T',' ')+' UTC':t.slots[a.slot-1].city+'站'}</span>
+ <strong>${log?format(a.before)+' → '+format(a.after):format(a.slot)}</strong><span>${log?a.action+(a.ok?'成功':'被拒'):a.state}</span>
+ <button data-goto="${j}:${w}">定位 ${icon('arrow')}</button></div>`;
+ }).join('')}</section>`;
+}
+function open(which){
+ const a=t.job(v.j),p=t.person(v.w);
+ const rules=which==='rules';
+ dlg.innerHTML=`<div class="line"><h2>${rules?a.name+' · 匹配规则':name(p)+' · 人才卡'}</h2><button data-act="close" aria-label="关闭">×</button></div>
+ ${rules?`<p>须持有${a.cert}证，且每项达到下限。先查固定与本岗回避，再按加权均分降序，同分保留投递顺序。</p>
+ <p>本组面试官 · ${a.panel.map(id=>source.matrix.panel[id]).join('、')}</p>`:
+ `<p>${readonly()?'身份已隐藏':p.id+' · '+p.contact}</p><p>${p.city} · ${p.cert.join(' / ')}证</p>`}
+ ${source.jobs.skills.map((n,i)=>`<p class="line"><b>${n}</b>${rules?'下限 '+a.min[i]+' · 权重 '+a.weights[i]:p.skills[i]+' / 100'}</p>`).join('')}
+ <p>${rules?'已排包含占位与确认。选冲突格可核对原因，提交时保留原档。':t.problem(v.s,v.j,v.w)||'满足当前岗位筛选条件'}</p>`;
+ dlg.showModal();
+}
+function render(focus){
+ if(dlg.open)dlg.close();
+ dlg.replaceChildren();
+ root.innerHTML=header()+`<main class="wrap">
+ ${broken?'<div class="warn">本地数据损坏，已暂停办理。<button data-act="reset">恢复初始样本</button></div>':''}
+ ${volatile?'<div class="warn">存储不可用，仅本次页面有效。</div>':''}
+ <div class="${v.tab?'':'board'}">${v.tab?records():list()+calendar()}</div>
+ <div role="status" class="toast ${failure?'bad':''}">${esc(note)}</div>
+ <footer>合成数据 · 本地演示 <span>${!readonly()&&!broken?'<button class="text" data-act="reset">恢复初始样本</button>':''}</span></footer></main>`;
+ if(focus)root.querySelector(focus)?.focus({preventScroll:true});
+}
+function commit(focus){save();render(focus)}
+dlg.addEventListener('close',()=>{if(!dlg.open)dlg.replaceChildren()});
+document.addEventListener('change',e=>{
+ const {id,value}=e.target;
+ say('');
+ if(id==='role'&&!broken)v.role=value;
+ if(id==='job'){v.j=value;select(t.rank(v.s,v.j)[0].p.id)}
+ if(id==='zone')v.zone=value;
+ commit('#'+id);
+});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn||btn.type==='submit'&&btn.form)return;
+ const {act,tab,who,slot,goto}=btn.dataset;
+ if(act==='close'){dlg.close();dlg.replaceChildren();return}
+ if(act==='detail'||act==='rules'){open(act);return}
+ say('');
+ let focus=Array.from(btn.attributes).find(a=>a.name.startsWith('data-'));
+ focus=focus?'['+focus.name+'="'+focus.value+'"]':null;
+ if(act==='reset'){
+  if((!readonly()||broken)&&confirm('恢复合成样本？当前演示中的预约、回避和日志将重置。')){
+   broken=false;v=initials();say('已恢复初始样本');
+  }else return;
+ }
+ if(tab!==undefined)v.tab=Number(tab);
+ if(goto){const [j,w]=goto.split(':');v.j=j;select(w);v.tab=0;focus='[data-who="'+w+'"]'}
+ if(who)select(who);
+ if(slot){v.slot=Number(slot);const why=t.conflict(v.s,v.j,v.w,v.slot);if(why)say(why,true)}
+ if(act==='auto'){
+  v.slot=t.suggest(v.s,v.j,v.w);
+  say(v.slot?'已推荐最早可用档 '+format(v.slot):'暂无可用时段',!v.slot);
+ }
+ if(act==='clear'){v.slot=0;say('已清空选择，原预约不变')}
+ if(['占位','取消','回避','解除'].includes(act))write(act);
+ commit(focus);
+ if(goto)root.querySelector(focus)?.scrollIntoView({block:'center'});
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id!=='schedule'||readonly())return;
+ const b=current();
+ write(b&&v.slot!==b.slot?'调档':'确认');
+ commit('[type=submit]');
+});
+window.addEventListener('storage',e=>{
+ if(e.key===key&&!broken){load();say('排程数据已更新，请核对后再操作');render()}
+});
+load();render();
+</script>
+</body></html>
