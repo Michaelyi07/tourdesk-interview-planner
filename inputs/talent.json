@@ -1,0 +1,137 @@
+[
+  {
+    "id": "A01",
+    "alias": "甲",
+    "name": "林知夏",
+    "city": "上海",
+    "contact": "a01@tour.example",
+    "skills": [
+      90,
+      60,
+      86
+    ],
+    "cert": [
+      "展务",
+      "口译"
+    ],
+    "busy": [
+      3,
+      10
+    ]
+  },
+  {
+    "id": "A02",
+    "alias": "乙",
+    "name": "陈亦川",
+    "city": "东京",
+    "contact": "a02@tour.example",
+    "skills": [
+      70,
+      80,
+      78
+    ],
+    "cert": [
+      "展务",
+      "搭建"
+    ],
+    "busy": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": "A03",
+    "alias": "丙",
+    "name": "许清禾",
+    "city": "新加坡",
+    "contact": "a03@tour.example",
+    "skills": [
+      96,
+      92,
+      89
+    ],
+    "cert": [
+      "搭建",
+      "口译"
+    ],
+    "busy": [
+      2
+    ]
+  },
+  {
+    "id": "A04",
+    "alias": "丁",
+    "name": "周南星",
+    "city": "上海",
+    "contact": "a04@tour.example",
+    "skills": [
+      88,
+      55,
+      79
+    ],
+    "cert": [
+      "展务",
+      "搭建"
+    ],
+    "busy": [
+      8
+    ]
+  },
+  {
+    "id": "A05",
+    "alias": "戊",
+    "name": "苏映雪",
+    "city": "洛杉矶",
+    "contact": "a05@tour.example",
+    "skills": [
+      82,
+      90,
+      95
+    ],
+    "cert": [
+      "口译"
+    ],
+    "busy": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "A06",
+    "alias": "己",
+    "name": "江之远",
+    "city": "东京",
+    "contact": "a06@tour.example",
+    "skills": [
+      70,
+      80,
+      78
+    ],
+    "cert": [
+      "搭建",
+      "口译"
+    ],
+    "busy": [
+      9
+    ]
+  },
+  {
+    "id": "A07",
+    "alias": "庚",
+    "name": "姚可",
+    "city": "新加坡",
+    "contact": "a07@tour.example",
+    "skills": [
+      72,
+      75,
+      80
+    ],
+    "cert": [
+      "搭建"
+    ],
+    "busy": [
+      1,
+      2
+    ]
+  }
+]
