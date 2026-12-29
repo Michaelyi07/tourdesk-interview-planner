@@ -1,0 +1,25 @@
+TourDesk / 2026-12-29T00:49:52.171Z v22.23.1 win32 wrong
+loopback http://127.0.0.1:57579
+Chrome/159.0.8154.113
+PASS desktop layout [true,true,false]
+negative control: actual [["A01",78],["A02",74]] intentional expected A01=79
+FAIL AssertionError [ERR_ASSERTION]: Q1 6:4 weighted
++ actual - expected
+
+  [
+    [
+      'A01',
++     78
+-     79
+    ],
+    [
+      'A02',
+      74
+    ]
+
+    at check (<package>/checks/browser.mjs:51:39)
+    at <package>/checks/browser.mjs:111:2
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) []
+chrome exit 0 null
+server exit 0
+runner exit 1
